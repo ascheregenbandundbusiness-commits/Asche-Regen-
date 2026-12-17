@@ -1,0 +1,27 @@
+name: Build IRON VOX for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-vst3:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Configure with CMake
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release
+
+      - name: Upload VST3 plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ascheregen-Iron-Vox-Windows-VST3
+          path: build/AscheregenIronVox_artefacts/Release/VST3/
+          if-no-files-found: error
+          retention-days: 30
